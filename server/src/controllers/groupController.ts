@@ -4,6 +4,7 @@ import { Question } from "../models/Question.js";
 import { parseExcelBuffer } from "../utils/excelParser.js";
 import type { AuthRequest } from "../middleware/auth.js";
 import { canManageGroup, canViewGroup } from "../utils/permissions.js";
+import { getCache, setCache, deleteCache, deleteCachePattern, generateCacheKey } from "../utils/cache.js";
 
 export async function listGroups(req: AuthRequest, res: Response) {
   const { search, category, difficulty } = req.query;
@@ -12,12 +13,40 @@ export async function listGroups(req: AuthRequest, res: Response) {
   if (category) filter.category = category;
   if (difficulty) filter.difficulty = difficulty;
 
-  const groups = await QuestionGroup.find(filter).sort({ createdAt: -1 });
+  // Try cache first (5 minute TTL)
+  const cacheKey = generateCacheKey('groups:public', { search, category, difficulty });
+  const cached = await getCache<{ groups: any[] }>(cacheKey);
+  if (cached) {
+    res.json(cached);
+    return;
+  }
+
+  const groups = await QuestionGroup.find(filter)
+    .select('title description thumbnail category difficulty totalQuestions createdAt')
+    .sort({ createdAt: -1 })
+    .lean();
+  
+  // Cache for 5 minutes
+  await setCache(cacheKey, { groups }, 300);
   res.json({ groups });
 }
 
 export async function listMyGroups(req: AuthRequest, res: Response) {
-  const groups = await QuestionGroup.find({ createdBy: req.user!._id }).sort({ createdAt: -1 });
+  // Try cache first (3 minute TTL)
+  const cacheKey = `groups:user:${req.user!._id}`;
+  const cached = await getCache<{ groups: any[] }>(cacheKey);
+  if (cached) {
+    res.json(cached);
+    return;
+  }
+
+  const groups = await QuestionGroup.find({ createdBy: req.user!._id })
+    .select('title description thumbnail category difficulty totalQuestions isPrivate createdAt')
+    .sort({ createdAt: -1 })
+    .lean();
+  
+  // Cache for 3 minutes
+  await setCache(cacheKey, { groups }, 180);
   res.json({ groups });
 }
 
@@ -50,6 +79,11 @@ export async function createGroup(req: AuthRequest, res: Response) {
     createdBy: req.user!._id,
     isPrivate: req.user!.role !== "admin",
   });
+  
+  // Invalidate group list caches
+  await deleteCachePattern('groups:public:*');
+  await deleteCache(`groups:user:${req.user!._id}`);
+  
   res.status(201).json({ group });
 }
 
@@ -63,6 +97,12 @@ export async function updateGroup(req: AuthRequest, res: Response) {
   const { title, description, thumbnail, category, difficulty } = req.body ?? {};
   existing.set({ title, description, thumbnail, category, difficulty });
   await existing.save();
+  
+  // Invalidate group caches
+  await deleteCachePattern('groups:public:*');
+  await deleteCache(`groups:user:${req.user!._id}`);
+  await deleteCache(`group:${req.params.id}`);
+  
   res.json({ group: existing });
 }
 
@@ -74,6 +114,12 @@ export async function deleteGroup(req: AuthRequest, res: Response) {
   }
   await group.deleteOne();
   await Question.deleteMany({ groupId: group._id });
+  
+  // Invalidate group caches
+  await deleteCachePattern('groups:public:*');
+  await deleteCache(`groups:user:${req.user!._id}`);
+  await deleteCache(`group:${req.params.id}`);
+  
   res.json({ message: "Question group deleted" });
 }
 

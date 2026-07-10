@@ -27,4 +27,10 @@ const questionGroupSchema = new Schema<IQuestionGroup>({
   createdAt: { type: Date, default: Date.now },
 });
 
+// Indexes for better query performance
+questionGroupSchema.index({ isPrivate: 1, createdAt: -1 });
+questionGroupSchema.index({ category: 1, difficulty: 1 });
+questionGroupSchema.index({ createdBy: 1, createdAt: -1 });
+questionGroupSchema.index({ title: 'text', description: 'text' });
+
 export const QuestionGroup = model<IQuestionGroup>("QuestionGroup", questionGroupSchema);

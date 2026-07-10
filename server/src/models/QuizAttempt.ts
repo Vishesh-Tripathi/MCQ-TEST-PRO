@@ -50,4 +50,11 @@ const quizAttemptSchema = new Schema<IQuizAttempt>({
   createdAt: { type: Date, default: Date.now },
 });
 
+// Compound index for better query performance
+quizAttemptSchema.index({ user: 1, createdAt: -1 });
+quizAttemptSchema.index({ user: 1, group: 1 });
+
+export const QuizAttempt = model<IQuizAttempt>("QuizAttempt", quizAttemptSchema);
+});
+
 export const QuizAttempt = model<IQuizAttempt>("QuizAttempt", quizAttemptSchema);

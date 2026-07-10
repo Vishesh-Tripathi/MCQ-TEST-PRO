@@ -3,6 +3,7 @@ import { Types } from "mongoose";
 import { Question } from "../models/Question.js";
 import { QuizAttempt } from "../models/QuizAttempt.js";
 import type { AuthRequest } from "../middleware/auth.js";
+import { getCache, setCache, deleteCache } from "../utils/cache.js";
 
 interface SubmittedAnswer {
   questionId: string;
@@ -23,7 +24,9 @@ export async function submitAttempt(req: AuthRequest, res: Response) {
     return;
   }
 
-  const questions = await Question.find({ _id: { $in: answers.map((a) => a.questionId) } });
+  const questions = await Question.find({ _id: { $in: answers.map((a) => a.questionId) } })
+    .select('_id correctAnswer')
+    .lean();
   const questionMap = new Map(questions.map((q) => [q._id.toString(), q]));
 
   let correctCount = 0;
@@ -67,13 +70,29 @@ export async function submitAttempt(req: AuthRequest, res: Response) {
     answers: gradedAnswers,
   });
 
+  // Invalidate user's attempts cache
+  await deleteCache(`attempts:user:${req.user!._id}`);
+
   res.status(201).json({ attempt });
 }
 
 export async function listAttempts(req: AuthRequest, res: Response) {
+  // Try cache first (2 minute TTL)
+  const cacheKey = `attempts:user:${req.user!._id}`;
+  const cached = await getCache<{ attempts: any[] }>(cacheKey);
+  if (cached) {
+    res.json(cached);
+    return;
+  }
+
   const attempts = await QuizAttempt.find({ user: req.user!._id })
     .populate("group", "title category difficulty")
-    .sort({ createdAt: -1 });
+    .select('group mode score totalQuestions accuracy timeTaken createdAt')
+    .sort({ createdAt: -1 })
+    .lean();
+  
+  // Cache for 2 minutes
+  await setCache(cacheKey, { attempts }, 120);
   res.json({ attempts });
 }
 
