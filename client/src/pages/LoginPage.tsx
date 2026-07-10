@@ -36,10 +36,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-gradient-to-br from-violet-50 via-white to-fuchsia-50 px-4 py-12">
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-gradient-to-br from-violet-50 via-white to-fuchsia-50 px-4 py-12 dark:from-slate-950 dark:via-slate-950 dark:to-violet-950/40">
       <Card className="w-full max-w-md p-8">
-        <h1 className="font-display text-2xl font-bold text-slate-900">Welcome back</h1>
-        <p className="mt-1 text-sm text-slate-500">Log in to continue practicing.</p>
+        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">Welcome back</h1>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Log in to continue practicing.</p>
 
         <form className="mt-6 space-y-4" onSubmit={handleSubmit(onSubmit)}>
           <Input
@@ -56,15 +56,15 @@ export default function LoginPage() {
             error={errors.password?.message}
             {...register("password", { required: "Password is required" })}
           />
-          {serverError && <p className="text-sm text-rose-600">{serverError}</p>}
+          {serverError && <p className="text-sm text-rose-600 dark:text-rose-400">{serverError}</p>}
           <Button type="submit" className="w-full" icon={<FiLogIn />} loading={isSubmitting}>
             Log In
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Don&apos;t have an account?{" "}
-          <Link to="/register" className="font-semibold text-violet-700 hover:underline">
+          <Link to="/register" className="font-semibold text-violet-700 hover:underline dark:text-violet-400">
             Sign up
           </Link>
         </p>

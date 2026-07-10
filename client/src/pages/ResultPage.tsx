@@ -31,7 +31,11 @@ export default function ResultPage() {
   }
 
   if (!attempt) {
-    return <div className="flex min-h-screen items-center justify-center text-slate-500">Attempt not found.</div>;
+    return (
+      <div className="flex min-h-screen items-center justify-center text-slate-500 dark:text-slate-400">
+        Attempt not found.
+      </div>
+    );
   }
 
   const groupTitle = typeof attempt.group === "string" ? "Quiz" : attempt.group.title;
@@ -43,7 +47,7 @@ export default function ResultPage() {
         <Badge tone={attempt.mode === "mock" ? "violet" : "emerald"} className="mx-auto w-fit">
           {attempt.mode === "mock" ? "Mock Test" : "Practice"} Result
         </Badge>
-        <h1 className="font-display mt-3 text-2xl font-bold text-slate-900">{groupTitle}</h1>
+        <h1 className="font-display mt-3 text-2xl font-bold text-slate-900 dark:text-slate-100">{groupTitle}</h1>
 
         <div className="mt-8">
           <ResultChart
@@ -92,9 +96,9 @@ export default function ResultPage() {
 
 function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="rounded-xl bg-slate-50 py-4">
-      <div className="font-display text-xl font-bold text-slate-900">{value}</div>
-      <div className="mt-1 text-xs font-medium text-slate-500">{label}</div>
+    <div className="rounded-xl bg-slate-50 py-4 dark:bg-slate-800/60">
+      <div className="font-display text-xl font-bold text-slate-900 dark:text-slate-100">{value}</div>
+      <div className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">{label}</div>
     </div>
   );
 }

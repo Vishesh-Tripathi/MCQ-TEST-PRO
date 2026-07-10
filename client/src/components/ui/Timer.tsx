@@ -30,7 +30,9 @@ export function Timer({ totalSeconds, onExpire, className }: TimerProps) {
     <div
       className={cn(
         "flex items-center gap-2 rounded-xl px-4 py-2 font-mono text-sm font-semibold",
-        low ? "bg-rose-50 text-rose-600" : "bg-violet-50 text-violet-700",
+        low
+          ? "bg-rose-50 text-rose-600 dark:bg-rose-950 dark:text-rose-300"
+          : "bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
         className
       )}
     >

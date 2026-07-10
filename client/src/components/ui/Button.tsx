@@ -15,9 +15,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const variantClasses: Record<Variant, string> = {
   primary:
     "bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white hover:from-violet-500 hover:to-fuchsia-500 shadow-lg shadow-violet-600/20",
-  secondary: "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50",
-  outline: "border border-violet-300 text-violet-700 hover:bg-violet-50",
-  ghost: "text-slate-600 hover:bg-slate-100",
+  secondary:
+    "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-100 dark:border-slate-700 dark:hover:bg-slate-800",
+  outline:
+    "border border-violet-300 text-violet-700 hover:bg-violet-50 dark:border-violet-700 dark:text-violet-400 dark:hover:bg-violet-950",
+  ghost: "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800",
   danger: "bg-rose-600 text-white hover:bg-rose-500",
 };
 

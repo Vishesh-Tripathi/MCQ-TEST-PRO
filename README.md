@@ -1,4 +1,4 @@
-# MCQ Test Pro
+# Braintico
 
 A full-stack MCQ practice and mock-test platform. MERN stack (MongoDB, Express, React, Node) with TypeScript on both client and server.
 
@@ -39,6 +39,32 @@ npm run dev              # http://localhost:5173
 ### 3. Create an admin user
 
 Register a normal account through the app, then manually set that user's `role` field to `"admin"` in MongoDB (e.g. via `mongosh` or Compass) to unlock the `/admin` dashboard.
+
+## Branding & Logo
+
+The application uses a centralized Logo component that can be configured with your own logo image:
+
+### Client (Website)
+Add your logo URL to `client/.env`:
+```
+VITE_LOGO_URL=https://yourdomain.com/path-to-your-logo.png
+```
+
+### Server (Email Templates)
+Add your logo URL to `server/.env`:
+```
+LOGO_URL=https://yourdomain.com/path-to-your-logo.png
+```
+
+**Logo Requirements:**
+- Must be publicly accessible URL (not behind authentication)
+- Recommended: PNG with transparent background
+- Recommended dimensions: 300-400px width
+- If not set, defaults to a gradient "Q" logo with "Braintico" text
+
+**Where the logo appears:**
+- Website: Navbar, Footer, Admin Sidebar
+- Emails: OTP verification emails, Premium request notifications
 
 ## Excel upload format
 

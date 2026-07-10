@@ -11,6 +11,7 @@ export interface IQuestionGroup extends Document {
   difficulty: Difficulty;
   totalQuestions: number;
   createdBy: Types.ObjectId;
+  isPrivate: boolean;
   createdAt: Date;
 }
 
@@ -22,6 +23,7 @@ const questionGroupSchema = new Schema<IQuestionGroup>({
   difficulty: { type: String, enum: ["Easy", "Medium", "Hard"], default: "Medium" },
   totalQuestions: { type: Number, default: 0 },
   createdBy: { type: Schema.Types.ObjectId, ref: "User", required: true },
+  isPrivate: { type: Boolean, default: false },
   createdAt: { type: Date, default: Date.now },
 });
 

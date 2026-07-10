@@ -27,18 +27,18 @@ export default function RegisterPage() {
   async function onSubmit(data: RegisterForm) {
     setServerError("");
     try {
-      await registerUser(data.name, data.email, data.password);
-      navigate("/dashboard", { replace: true });
+      const email = await registerUser(data.name, data.email, data.password);
+      navigate("/verify-otp", { state: { email } });
     } catch (err) {
       setServerError(getErrorMessage(err, "Registration failed. Please try again."));
     }
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-gradient-to-br from-violet-50 via-white to-fuchsia-50 px-4 py-12">
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-gradient-to-br from-violet-50 via-white to-fuchsia-50 px-4 py-12 dark:from-slate-950 dark:via-slate-950 dark:to-violet-950/40">
       <Card className="w-full max-w-md p-8">
-        <h1 className="font-display text-2xl font-bold text-slate-900">Create your account</h1>
-        <p className="mt-1 text-sm text-slate-500">Start practicing in under a minute.</p>
+        <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">Create your account</h1>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Start practicing in under a minute.</p>
 
         <form className="mt-6 space-y-4" onSubmit={handleSubmit(onSubmit)}>
           <Input
@@ -64,15 +64,15 @@ export default function RegisterPage() {
               minLength: { value: 6, message: "Password must be at least 6 characters" },
             })}
           />
-          {serverError && <p className="text-sm text-rose-600">{serverError}</p>}
+          {serverError && <p className="text-sm text-rose-600 dark:text-rose-400">{serverError}</p>}
           <Button type="submit" className="w-full" icon={<FiUserPlus />} loading={isSubmitting}>
             Create Account
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           Already have an account?{" "}
-          <Link to="/login" className="font-semibold text-violet-700 hover:underline">
+          <Link to="/login" className="font-semibold text-violet-700 hover:underline dark:text-violet-400">
             Log in
           </Link>
         </p>

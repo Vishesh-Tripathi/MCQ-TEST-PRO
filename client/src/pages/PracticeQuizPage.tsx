@@ -58,7 +58,7 @@ export default function PracticeQuizPage() {
 
   if (questions.length === 0) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 text-slate-500">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 text-slate-500 dark:text-slate-400">
         <p>No questions available for this quiz group.</p>
         <Button onClick={() => navigate("/groups")}>Back to groups</Button>
       </div>
@@ -128,13 +128,13 @@ export default function PracticeQuizPage() {
   const isLast = index === questions.length - 1;
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <QuizHeader
         title="Practice Mode"
         progress={((index + 1) / questions.length) * 100}
         onExit={handleExit}
         right={
-          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+          <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
             Score: {correctSoFar}/{questions.length}
           </span>
         }

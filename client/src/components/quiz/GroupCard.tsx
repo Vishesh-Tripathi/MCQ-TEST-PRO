@@ -25,9 +25,9 @@ export function GroupCard({ group }: { group: QuestionGroup }) {
         <Badge tone="slate" className="w-fit">
           {group.category}
         </Badge>
-        <h3 className="font-display font-semibold text-slate-900">{group.title}</h3>
-        <p className="line-clamp-2 flex-1 text-sm text-slate-500">{group.description}</p>
-        <div className="flex items-center gap-1 text-xs text-slate-400">
+        <h3 className="font-display font-semibold text-slate-900 dark:text-slate-100">{group.title}</h3>
+        <p className="line-clamp-2 flex-1 text-sm text-slate-500 dark:text-slate-400">{group.description}</p>
+        <div className="flex items-center gap-1 text-xs text-slate-400 dark:text-slate-500">
           <FiHelpCircle /> {group.totalQuestions} questions
         </div>
         <div className="mt-2 flex gap-2">

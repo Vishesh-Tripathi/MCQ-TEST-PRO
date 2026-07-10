@@ -32,18 +32,25 @@ export default function ReviewPage() {
   }
 
   if (!attempt) {
-    return <div className="flex min-h-screen items-center justify-center text-slate-500">Attempt not found.</div>;
+    return (
+      <div className="flex min-h-screen items-center justify-center text-slate-500 dark:text-slate-400">
+        Attempt not found.
+      </div>
+    );
   }
 
   const questionMap = new Map(questions.map((q) => [q._id, q]));
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <Link to={`/results/${attempt._id}`} className="flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-violet-700">
+      <Link
+        to={`/results/${attempt._id}`}
+        className="flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-violet-700 dark:text-slate-400 dark:hover:text-violet-400"
+      >
         <FiArrowLeft /> Back to result
       </Link>
-      <h1 className="font-display mt-4 text-2xl font-bold text-slate-900">Review Answers</h1>
-      <p className="mt-1 text-sm text-slate-500">
+      <h1 className="font-display mt-4 text-2xl font-bold text-slate-900 dark:text-slate-100">Review Answers</h1>
+      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
         {attempt.correctCount} correct &middot; {attempt.wrongCount} wrong &middot; {attempt.unattemptedCount} unattempted
       </p>
 

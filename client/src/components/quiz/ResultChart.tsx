@@ -1,4 +1,5 @@
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
+import { useTheme } from "../../context/ThemeContext";
 
 interface ResultChartProps {
   correctCount: number;
@@ -14,6 +15,8 @@ const COLORS = {
 };
 
 export function ResultChart({ correctCount, wrongCount, unattemptedCount, accuracy }: ResultChartProps) {
+  const { theme } = useTheme();
+  const surfaceColor = theme === "dark" ? "#0f172a" : "#fcfcfb";
   const data = [
     { name: "Correct", value: correctCount, color: COLORS.correct },
     { name: "Wrong", value: wrongCount, color: COLORS.wrong },
@@ -32,7 +35,7 @@ export function ResultChart({ correctCount, wrongCount, unattemptedCount, accura
               innerRadius={72}
               outerRadius={100}
               paddingAngle={data.length > 1 ? 3 : 0}
-              stroke="#fcfcfb"
+              stroke={surfaceColor}
               strokeWidth={2}
               startAngle={90}
               endAngle={-270}
@@ -44,8 +47,8 @@ export function ResultChart({ correctCount, wrongCount, unattemptedCount, accura
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-display text-3xl font-extrabold text-slate-800">{accuracy}%</span>
-          <span className="text-xs font-medium text-slate-400">Accuracy</span>
+          <span className="font-display text-3xl font-extrabold text-slate-800 dark:text-slate-100">{accuracy}%</span>
+          <span className="text-xs font-medium text-slate-400 dark:text-slate-500">Accuracy</span>
         </div>
       </div>
 
@@ -62,8 +65,8 @@ function LegendItem({ color, label, value }: { color: string; label: string; val
   return (
     <div className="flex items-center gap-2 text-sm">
       <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />
-      <span className="text-slate-500">{label}</span>
-      <span className="font-semibold text-slate-800">{value}</span>
+      <span className="text-slate-500 dark:text-slate-400">{label}</span>
+      <span className="font-semibold text-slate-800 dark:text-slate-100">{value}</span>
     </div>
   );
 }

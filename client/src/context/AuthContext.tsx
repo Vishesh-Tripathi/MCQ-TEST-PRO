@@ -1,12 +1,14 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { User } from "../types";
-import { fetchMe, loginRequest, registerRequest } from "../api/auth";
+import { fetchMe, loginRequest, registerRequest, resendOtpRequest, verifyOtpRequest } from "../api/auth";
 
 interface AuthContextValue {
   user: User | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (name: string, email: string, password: string) => Promise<void>;
+  register: (name: string, email: string, password: string) => Promise<string>;
+  verifyOtp: (email: string, otp: string) => Promise<void>;
+  resendOtp: (email: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -35,9 +37,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   async function register(name: string, email: string, password: string) {
-    const { token, user } = await registerRequest(name, email, password);
+    const { email: pendingEmail } = await registerRequest(name, email, password);
+    return pendingEmail;
+  }
+
+  async function verifyOtp(email: string, otp: string) {
+    const { token, user } = await verifyOtpRequest(email, otp);
     localStorage.setItem("token", token);
     setUser(user);
+  }
+
+  async function resendOtp(email: string) {
+    await resendOtpRequest(email);
   }
 
   function logout() {
@@ -45,7 +56,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   }
 
-  return <AuthContext.Provider value={{ user, loading, login, register, logout }}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ user, loading, login, register, verifyOtp, resendOtp, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAuth() {

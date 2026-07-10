@@ -6,6 +6,7 @@ import authRoutes from "./routes/auth.routes.js";
 import groupRoutes from "./routes/groups.routes.js";
 import questionRoutes from "./routes/questions.routes.js";
 import quizRoutes from "./routes/quiz.routes.js";
+import premiumRoutes from "./routes/premium.routes.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
 
 const app = express();
@@ -18,6 +19,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/groups", groupRoutes);
 app.use("/api/questions", questionRoutes);
 app.use("/api/quiz", quizRoutes);
+app.use("/api/premium", premiumRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

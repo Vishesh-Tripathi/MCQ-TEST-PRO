@@ -10,6 +10,9 @@ export interface IUser extends Document {
   password: string;
   role: UserRole;
   isPremium: boolean;
+  isVerified: boolean;
+  otpCode?: string;
+  otpExpiresAt?: Date;
   createdAt: Date;
   comparePassword(candidate: string): Promise<boolean>;
 }
@@ -20,6 +23,9 @@ const userSchema = new Schema<IUser>({
   password: { type: String, required: true, minlength: 6, select: false },
   role: { type: String, enum: ["admin", "user"], default: "user" },
   isPremium: { type: Boolean, default: false },
+  isVerified: { type: Boolean, default: false },
+  otpCode: { type: String, select: false },
+  otpExpiresAt: { type: Date, select: false },
   createdAt: { type: Date, default: Date.now },
 });
 

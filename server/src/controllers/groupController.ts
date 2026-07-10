@@ -1,12 +1,13 @@
-import type { Request, Response } from "express";
+import type { Response } from "express";
 import { QuestionGroup } from "../models/QuestionGroup.js";
 import { Question } from "../models/Question.js";
 import { parseExcelBuffer } from "../utils/excelParser.js";
 import type { AuthRequest } from "../middleware/auth.js";
+import { canManageGroup, canViewGroup } from "../utils/permissions.js";
 
-export async function listGroups(req: Request, res: Response) {
+export async function listGroups(req: AuthRequest, res: Response) {
   const { search, category, difficulty } = req.query;
-  const filter: Record<string, unknown> = {};
+  const filter: Record<string, unknown> = { isPrivate: { $ne: true } };
   if (search) filter.title = { $regex: String(search), $options: "i" };
   if (category) filter.category = category;
   if (difficulty) filter.difficulty = difficulty;
@@ -15,9 +16,14 @@ export async function listGroups(req: Request, res: Response) {
   res.json({ groups });
 }
 
-export async function getGroup(req: Request, res: Response) {
+export async function listMyGroups(req: AuthRequest, res: Response) {
+  const groups = await QuestionGroup.find({ createdBy: req.user!._id }).sort({ createdAt: -1 });
+  res.json({ groups });
+}
+
+export async function getGroup(req: AuthRequest, res: Response) {
   const group = await QuestionGroup.findById(req.params.id);
-  if (!group) {
+  if (!group || !canViewGroup(req.user, group)) {
     res.status(404).json({ message: "Question group not found" });
     return;
   }
@@ -30,6 +36,10 @@ export async function createGroup(req: AuthRequest, res: Response) {
     res.status(400).json({ message: "title and category are required" });
     return;
   }
+  if (req.user!.role !== "admin" && !req.user!.isPremium) {
+    res.status(403).json({ message: "Upgrade to Premium to create your own quiz groups." });
+    return;
+  }
 
   const group = await QuestionGroup.create({
     title,
@@ -38,37 +48,38 @@ export async function createGroup(req: AuthRequest, res: Response) {
     category,
     difficulty,
     createdBy: req.user!._id,
+    isPrivate: req.user!.role !== "admin",
   });
   res.status(201).json({ group });
 }
 
 export async function updateGroup(req: AuthRequest, res: Response) {
-  const { title, description, thumbnail, category, difficulty } = req.body ?? {};
-  const group = await QuestionGroup.findByIdAndUpdate(
-    req.params.id,
-    { title, description, thumbnail, category, difficulty },
-    { new: true, runValidators: true }
-  );
-  if (!group) {
+  const existing = await QuestionGroup.findById(req.params.id);
+  if (!existing || !canManageGroup(req.user!, existing)) {
     res.status(404).json({ message: "Question group not found" });
     return;
   }
-  res.json({ group });
+
+  const { title, description, thumbnail, category, difficulty } = req.body ?? {};
+  existing.set({ title, description, thumbnail, category, difficulty });
+  await existing.save();
+  res.json({ group: existing });
 }
 
 export async function deleteGroup(req: AuthRequest, res: Response) {
-  const group = await QuestionGroup.findByIdAndDelete(req.params.id);
-  if (!group) {
+  const group = await QuestionGroup.findById(req.params.id);
+  if (!group || !canManageGroup(req.user!, group)) {
     res.status(404).json({ message: "Question group not found" });
     return;
   }
+  await group.deleteOne();
   await Question.deleteMany({ groupId: group._id });
   res.json({ message: "Question group deleted" });
 }
 
 export async function uploadQuestions(req: AuthRequest, res: Response) {
   const group = await QuestionGroup.findById(req.params.id);
-  if (!group) {
+  if (!group || !canManageGroup(req.user!, group)) {
     res.status(404).json({ message: "Question group not found" });
     return;
   }

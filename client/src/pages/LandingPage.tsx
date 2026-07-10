@@ -19,6 +19,9 @@ import { Card } from "../components/ui/Card";
 import { GroupCard } from "../components/quiz/GroupCard";
 import { EmptyState } from "../components/ui/EmptyState";
 import { Spinner } from "../components/ui/Spinner";
+import { PremiumSection } from "../components/home/PremiumSection";
+import { Testimonials } from "../components/home/Testimonials";
+import { Faq } from "../components/home/Faq";
 
 const features = [
   { icon: FiEdit3, title: "Unlimited Practice", desc: "Work through unlimited MCQs at your own pace across every topic." },
@@ -42,19 +45,19 @@ export default function LandingPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-violet-50 via-white to-fuchsia-50">
+      <section className="relative overflow-hidden bg-gradient-to-br from-violet-50 via-white to-fuchsia-50 dark:from-slate-950 dark:via-slate-950 dark:to-violet-950/40">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:px-8 lg:py-24">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <span className="inline-flex items-center rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-700">
+            <span className="inline-flex items-center rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-700 dark:bg-violet-950 dark:text-violet-300">
               Practice smarter. Test with confidence.
             </span>
-            <h1 className="font-display mt-4 text-4xl font-extrabold leading-tight text-slate-900 sm:text-5xl">
+            <h1 className="font-display mt-4 text-4xl font-extrabold leading-tight text-slate-900 dark:text-slate-100 sm:text-5xl">
               Master any subject with{" "}
               <span className="bg-gradient-to-r from-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
                 interactive MCQs
               </span>
             </h1>
-            <p className="mt-5 max-w-lg text-lg text-slate-600">
+            <p className="mt-5 max-w-lg text-lg text-slate-600 dark:text-slate-300">
               Practice unlimited questions with instant feedback, or simulate the real exam with timed mock tests.
               Built for students, coaching centers, and lifelong learners.
             </p>
@@ -86,8 +89,12 @@ export default function LandingPage() {
       {/* Features */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-bold text-slate-900">Everything you need to ace your exam</h2>
-          <p className="mt-3 text-slate-500">A complete practice and testing platform, built for real results.</p>
+          <h2 className="font-display text-3xl font-bold text-slate-900 dark:text-slate-100">
+            Everything you need to ace your exam
+          </h2>
+          <p className="mt-3 text-slate-500 dark:text-slate-400">
+            A complete practice and testing platform, built for real results.
+          </p>
         </div>
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, desc }) => (
@@ -95,22 +102,27 @@ export default function LandingPage() {
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white">
                 <Icon size={20} />
               </div>
-              <h3 className="font-display mt-4 font-semibold text-slate-900">{title}</h3>
-              <p className="mt-1 text-sm text-slate-500">{desc}</p>
+              <h3 className="font-display mt-4 font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{desc}</p>
             </Card>
           ))}
         </div>
       </section>
 
       {/* Quiz groups */}
-      <section className="bg-white py-20">
+      <section className="bg-white py-20 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between">
             <div>
-              <h2 className="font-display text-3xl font-bold text-slate-900">Ongoing quiz groups</h2>
-              <p className="mt-2 text-slate-500">Jump into a topic and start practicing right away.</p>
+              <h2 className="font-display text-3xl font-bold text-slate-900 dark:text-slate-100">
+                Ongoing quiz groups
+              </h2>
+              <p className="mt-2 text-slate-500 dark:text-slate-400">Jump into a topic and start practicing right away.</p>
             </div>
-            <Link to="/groups" className="hidden items-center gap-1 text-sm font-semibold text-violet-700 sm:flex">
+            <Link
+              to="/groups"
+              className="hidden items-center gap-1 text-sm font-semibold text-violet-700 dark:text-violet-400 sm:flex"
+            >
               View all <FiArrowRight />
             </Link>
           </div>
@@ -132,6 +144,10 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <PremiumSection />
+      <Testimonials />
+      <Faq />
 
       {/* CTA banner */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">

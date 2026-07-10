@@ -20,6 +20,11 @@ export async function fetchGroups(filters: GroupFilters = {}) {
   return data.groups;
 }
 
+export async function fetchMyGroups() {
+  const { data } = await api.get<{ groups: QuestionGroup[] }>("/groups/mine");
+  return data.groups;
+}
+
 export async function fetchGroup(id: string) {
   const { data } = await api.get<{ group: QuestionGroup }>(`/groups/${id}`);
   return data.group;

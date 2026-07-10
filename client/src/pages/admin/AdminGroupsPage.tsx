@@ -67,19 +67,25 @@ export default function AdminGroupsPage() {
     <div className="p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900">Question Groups</h1>
-          <p className="mt-1 text-slate-500">Create groups, then upload Excel question banks into them.</p>
+          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-slate-100">Question Groups</h1>
+          <p className="mt-1 text-slate-500 dark:text-slate-400">
+            Create groups, then upload Excel question banks into them.
+          </p>
         </div>
         <Button icon={<FiPlus />} onClick={() => setShowCreate((v) => !v)}>
           {showCreate ? "Close" : "New Group"}
         </Button>
       </div>
 
-      {error && <p className="mt-4 rounded-lg bg-rose-50 px-4 py-2 text-sm text-rose-600">{error}</p>}
+      {error && (
+        <p className="mt-4 rounded-lg bg-rose-50 px-4 py-2 text-sm text-rose-600 dark:bg-rose-950 dark:text-rose-300">
+          {error}
+        </p>
+      )}
 
       {showCreate && (
         <Card className="mt-6 p-6">
-          <h2 className="font-display mb-4 font-semibold text-slate-900">Create Question Group</h2>
+          <h2 className="font-display mb-4 font-semibold text-slate-900 dark:text-slate-100">Create Question Group</h2>
           <GroupForm onSubmit={handleCreate} onCancel={() => setShowCreate(false)} submitLabel="Create Group" />
         </Card>
       )}
@@ -96,7 +102,7 @@ export default function AdminGroupsPage() {
             {groups.map((group) =>
               editingId === group._id ? (
                 <Card key={group._id} className="p-6">
-                  <h2 className="font-display mb-4 font-semibold text-slate-900">Edit Group</h2>
+                  <h2 className="font-display mb-4 font-semibold text-slate-900 dark:text-slate-100">Edit Group</h2>
                   <GroupForm
                     initial={group}
                     submitLabel="Save Changes"
@@ -108,11 +114,11 @@ export default function AdminGroupsPage() {
                 <Card key={group._id} className="flex flex-wrap items-center justify-between gap-4 p-5">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-display font-semibold text-slate-900">{group.title}</span>
+                      <span className="font-display font-semibold text-slate-900 dark:text-slate-100">{group.title}</span>
                       <Badge tone={difficultyTone(group.difficulty)}>{group.difficulty}</Badge>
                       <Badge tone="slate">{group.category}</Badge>
                     </div>
-                    <p className="mt-1 text-sm text-slate-500">{group.totalQuestions} questions</p>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{group.totalQuestions} questions</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Link to={`/admin/groups/${group._id}/upload`}>

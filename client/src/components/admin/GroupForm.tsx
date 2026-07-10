@@ -40,10 +40,10 @@ export function GroupForm({ initial, onSubmit, onCancel, submitLabel = "Save" }:
       />
       <Input label="Thumbnail URL (optional)" {...register("thumbnail")} />
       <div className="flex flex-col gap-1.5">
-        <label className="text-sm font-medium text-slate-700">Difficulty</label>
+        <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Difficulty</label>
         <select
           {...register("difficulty")}
-          className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+          className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         >
           {DIFFICULTIES.map((d) => (
             <option key={d} value={d}>
@@ -53,11 +53,11 @@ export function GroupForm({ initial, onSubmit, onCancel, submitLabel = "Save" }:
         </select>
       </div>
       <div className="sm:col-span-2">
-        <label className="text-sm font-medium text-slate-700">Description</label>
+        <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Description</label>
         <textarea
           {...register("description")}
           rows={3}
-          className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+          className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
         />
       </div>
       <div className="flex gap-2 sm:col-span-2">

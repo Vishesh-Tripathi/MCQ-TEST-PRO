@@ -19,6 +19,7 @@ export interface QuestionGroup {
   difficulty: Difficulty;
   totalQuestions: number;
   createdBy: string;
+  isPrivate: boolean;
   createdAt: string;
 }
 

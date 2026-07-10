@@ -30,6 +30,26 @@ export async function authenticate(req: AuthRequest, res: Response, next: NextFu
   }
 }
 
+export async function optionalAuth(req: AuthRequest, _res: Response, next: NextFunction) {
+  const header = req.headers.authorization;
+  if (!header?.startsWith("Bearer ")) {
+    next();
+    return;
+  }
+
+  const token = header.slice(7);
+  try {
+    const secret = process.env.JWT_SECRET;
+    if (!secret) throw new Error("JWT_SECRET is not set");
+    const payload = jwt.verify(token, secret) as { id: string };
+    const user = await User.findById(payload.id);
+    if (user) req.user = user;
+  } catch {
+    // Ignore invalid/expired tokens on optional auth routes.
+  }
+  next();
+}
+
 export function authorize(...roles: UserRole[]) {
   return (req: AuthRequest, res: Response, next: NextFunction) => {
     if (!req.user || !roles.includes(req.user.role)) {
