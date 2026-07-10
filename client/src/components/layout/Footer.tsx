@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
 import { FiGithub, FiTwitter, FiLinkedin } from "react-icons/fi";
 import { Logo } from "../ui/Logo";
 
